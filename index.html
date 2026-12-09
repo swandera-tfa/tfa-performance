@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TFA Performance — Learning, engineered for performance</title>
+<title>PREVIEW — TFA Performance homepage with partners carousel</title>
 <meta name="description" content="TFA Performance (formerly Tutor For Globe) designs curriculum, builds learning platforms and provides expert coaches so learning turns into measurable performance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,11 +171,31 @@
     section.block{padding:72px 0}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* Partners carousel (preview addition) */
+  .partners{background:var(--mist);border-bottom:1px solid var(--line);padding:72px 0;overflow:hidden}
+  .partners .head{max-width:640px;margin-bottom:36px}
+  .partners .head h2{font-size:clamp(28px,3.4vw,38px);margin:12px 0 10px}
+  .partners .head p{color:var(--slate);font-size:16px}
+  .carousel{position:relative}
+  .carousel::before,.carousel::after{content:"";position:absolute;top:0;bottom:0;width:72px;z-index:2;pointer-events:none}
+  .carousel::before{left:0;background:linear-gradient(90deg,var(--mist),rgba(245,247,250,0))}
+  .carousel::after{right:0;background:linear-gradient(-90deg,var(--mist),rgba(245,247,250,0))}
+  .carousel-track{display:flex;gap:18px;width:max-content;animation:partners-scroll 46s linear infinite}
+  .carousel:hover .carousel-track{animation-play-state:paused}
+  @keyframes partners-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .partner-tile{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 24px;min-width:280px}
+  .partner-mark{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 16px var(--display);letter-spacing:.02em}
+  .partner-logo{height:48px;width:auto;max-width:160px;object-fit:contain;flex:none}
+  .partner-logo-chip{flex:none;display:grid;place-items:center;background:#0B1F3A;border-radius:12px;padding:10px 14px}
+  .partner-logo-chip img{height:26px;width:auto;display:block}
+  .partner-meta{display:flex;flex-direction:column;line-height:1.35}
+  .partner-meta b{font:600 16px var(--display);color:var(--navy)}
+  .partner-meta span{font-size:13px;color:var(--slate)}
+  @media (prefers-reduced-motion:reduce){.carousel-track{animation:none;flex-wrap:wrap;width:auto}}
 </style>
 </head>
 <body>
-
-<div class="announce">Tutor For Globe is now <strong>TFA Performance</strong>. Same team, same services, a clearer name. <a href="#faq">What changed →</a></div>
 
 <header>
   <nav class="wrap nav" aria-label="Main">
@@ -188,6 +208,7 @@
       <li><a href="#approach">Our Approach</a></li>
       <li><a href="#coaching">Tutor For Globe</a></li>
       <li><a href="#faq">About</a></li>
+      <li><a href="blog/index.html">Blog</a></li>
     </ul>
     <a class="btn btn-primary" href="#contact">Free assessment</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" onclick="const m=document.getElementById('menu');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))">Menu</button>
@@ -225,6 +246,40 @@
     <div class="stat"><b>2,000+</b><span>students learning on our platform</span></div>
     <div class="stat"><b>200</b><span>teachers supported</span></div>
     <div class="stat"><b>4-step</b><span>PCTF method behind every program</span></div>
+  </div>
+</section>
+
+
+<!-- Partners carousel (preview addition) -->
+<section class="partners" aria-label="Our partners">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Our partners</span>
+      <h2>Working with partners across education, technology and security.</h2>
+      <p>The organisations we build, deliver and learn alongside — plus the programmes we belong to.</p>
+    </div>
+  </div>
+  <div class="carousel" aria-label="Partner logos carousel">
+    <div class="carousel-track">
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/cbe-ignited.png" alt="CBE Ignited logo"><span class="partner-meta"><b>CBE Ignited</b><span>Grants &amp; programmes partner</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/educater-global.png" alt="EduCater Global logo"><span class="partner-meta"><b>EduCater Global</b><span>Partner · UK</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/ds2-global.png" alt="DS2 Global logo"><span class="partner-meta"><b>DS2 Global</b><span>Security partner</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/make-it-secure.png" alt="Make IT Secure logo"><span class="partner-meta"><b>Make IT Secure</b><span>Security &amp; learning partner</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/vertilearn-academy.png" alt="VertiLearn Academy logo"><span class="partner-meta"><b>VertiLearn Academy</b><span>Partner · United States</span></span></div>
+      <div class="partner-tile"><span class="partner-logo-chip"><img src="assets/partners/nclouds.svg" alt="nClouds logo"></span><span class="partner-meta"><b>nClouds</b><span>Technology build partner</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/fathership-foundation-navy.png" alt="Fathership Foundation logo"><span class="partner-meta"><b>Fathership Foundation</b><span>Partner · United States</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/aws.png" alt="AWS logo"><span class="partner-meta"><b>AWS</b><span>Programme affiliation — AWS startup company</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/nvidia-inception.jpg" alt="NVIDIA Inception logo"><span class="partner-meta"><b>NVIDIA Inception</b><span>Programme membership — NVIDIA Inception</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/cbe-ignited.png" alt="CBE Ignited logo"><span class="partner-meta"><b>CBE Ignited</b><span>Grants &amp; programmes partner</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/educater-global.png" alt="EduCater Global logo"><span class="partner-meta"><b>EduCater Global</b><span>Partner · UK</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/ds2-global.png" alt="DS2 Global logo"><span class="partner-meta"><b>DS2 Global</b><span>Security partner</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/make-it-secure.png" alt="Make IT Secure logo"><span class="partner-meta"><b>Make IT Secure</b><span>Security &amp; learning partner</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/vertilearn-academy.png" alt="VertiLearn Academy logo"><span class="partner-meta"><b>VertiLearn Academy</b><span>Partner · United States</span></span></div>
+      <div class="partner-tile"><span class="partner-logo-chip"><img src="assets/partners/nclouds.svg" alt="nClouds logo"></span><span class="partner-meta"><b>nClouds</b><span>Technology build partner</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/fathership-foundation-navy.png" alt="Fathership Foundation logo"><span class="partner-meta"><b>Fathership Foundation</b><span>Partner · United States</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/aws.png" alt="AWS logo"><span class="partner-meta"><b>AWS</b><span>Programme affiliation — AWS startup company</span></span></div>
+      <div class="partner-tile"><img class="partner-logo" src="assets/partners/nvidia-inception.jpg" alt="NVIDIA Inception logo"><span class="partner-meta"><b>NVIDIA Inception</b><span>Programme membership — NVIDIA Inception</span></span></div>
+    </div>
   </div>
 </section>
 
@@ -334,7 +389,7 @@
       <p>A free Curriculum &amp; Platform Readiness Assessment: we review a sample of your activities and platform, then send a written read on where engagement drops and what to rebuild first.</p>
     </div>
     <div class="ctas">
-      <a class="btn btn-primary" href="#">Request the assessment</a>
+      <a class="btn btn-primary" href="assessment.html">Request the assessment</a>
       <a class="btn btn-ghost" href="#coaching">Looking for a coach?</a>
     </div>
   </section>
@@ -359,7 +414,5 @@
     </div>
   </div>
 </footer>
-
-<div class="proto-note">Prototype · not live</div>
 </body>
 </html>

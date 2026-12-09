@@ -1,0 +1,46 @@
+# TFA Performance — site configuration (Jekyll on GitHub Pages)
+# Only the blog uses Jekyll today; the rest of the site is plain HTML
+# and is copied through untouched.
+
+title: TFA Performance
+description: "Learning, engineered for performance."
+url: "https://tfaperformance.com"
+markdown: kramdown
+
+# ── Blog topics — THE single list ─────────────────────────────────────
+# The blog index "Topics" row and the topic pages are driven from here.
+# To add a topic later: add one pair of lines below, then copy any file
+# in blog/category/, rename it to the new slug, and edit its title/topic.
+topics:
+  - name: "Plan"
+    slug: "plan"
+  - name: "Connect"
+    slug: "connect"
+  - name: "Teach"
+    slug: "teach"
+  - name: "Feedback"
+    slug: "feedback"
+  - name: "AI in Education"
+    slug: "ai-in-education"
+  - name: "Health Education"
+    slug: "health-education"
+  - name: "AI in Health Education"
+    slug: "ai-in-health-education"
+  - name: "Workforce Learning & Development"
+    slug: "workforce-learning-and-development"
+  - name: "Curriculum & Content"
+    slug: "curriculum-and-content"
+  - name: "Learning Platforms"
+    slug: "learning-platforms"
+  - name: "Cybersecurity"
+    slug: "cybersecurity"
+
+# Blog posts live in _posts/ and are published at /blog/<slug>.html —
+# the same URLs as the approved preview's share buttons.
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      permalink: "/blog/:title.html"
