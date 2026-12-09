@@ -1,0 +1,13 @@
+{% comment %}
+  Share row — same buttons as the approved preview.
+  Usage: {% include share.html title=page.title url=post_url %}
+  where post_url is the full canonical URL, e.g. https://tfaperformance.com/blog/my-post
+{% endcomment %}
+<div class="share">
+    <span>Share</span>
+    <a href="https://wa.me/?text={{ include.title | url_encode }}%20%E2%80%94%20TFA%20Performance%20{{ include.url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ include.url | url_encode }}" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://twitter.com/intent/tweet?text={{ include.title | url_encode }}&amp;url={{ include.url | url_encode }}" target="_blank" rel="noopener">X</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ include.url | url_encode }}" target="_blank" rel="noopener">Facebook</a>
+    <a href="mailto:?subject={{ include.title | url_encode }}&amp;body={{ include.title | url_encode }}%20%E2%80%94%20TFA%20Performance%20{{ include.url | url_encode }}">Email</a>
+  </div>

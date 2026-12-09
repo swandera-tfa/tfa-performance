@@ -1,0 +1,20 @@
+{% comment %}
+  Blog post card — same markup as the approved preview.
+  Usage: {% include post-card.html post=post %}
+{% endcomment %}
+{% assign p = include.post %}
+{% assign p_url = site.url | append: '/blog/' | append: p.slug %}
+<article class="card" data-title="{{ p.title | downcase | escape }}" data-summary="{{ p.description | downcase | escape }}" data-topic="{{ p.topic | downcase | escape }}">
+    {% if p.image %}
+    <a class="visual has-img" href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.title }}"></a>
+    {% else %}
+    <a class="visual {{ p.hero | default: 'v-blue' }}" href="{{ p.url | relative_url }}"><span class="vtag">TFA Performance · Blog</span><b>{{ p.title }}</b></a>
+    {% endif %}
+    <div class="body">
+      <div class="meta"><span class="chip{% if p.topic == 'Teach' %} teal{% endif %}">{{ p.topic }}</span><span><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%d %B %Y' }}</time> · {{ p.content | number_of_words | divided_by: 200.0 | round }} min read</span></div>
+      <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+      <p class="excerpt">{{ p.description }}</p>
+      <p><a class="read-link" href="{{ p.url | relative_url }}">Read the article →</a></p>
+      {% include share.html title=p.title url=p_url %}
+    </div>
+  </article>
