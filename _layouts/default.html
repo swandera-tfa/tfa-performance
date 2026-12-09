@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} &mdash; TFA Performance{% if page.collection == 'posts' %} Blog{% endif %}{% else %}TFA Performance{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --navy:#0B1F3A; --blue:#004592; --teal:#2A9D8F; --amber:#FBAD3F;
+    --mist:#F5F7FA; --slate:#4A5A70; --line:#E2E8F0; --white:#fff;
+    --display:'Space Grotesk', Inter, system-ui, sans-serif;
+    --body:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --r:14px; --max:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--navy);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.12}
+  .eyebrow{font:600 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font:600 15px/1 var(--body);text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 20px -8px rgba(0,69,146,.6)}
+  .btn-primary:hover{background:#003a7a}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:88px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo-word{font:700 22px/1 var(--display);letter-spacing:-.02em;color:var(--blue)}
+  .logo-word span{font-weight:400}
+  .nav ul{display:flex;gap:28px;list-style:none;font:500 15px/1 var(--body)}
+  .nav ul a{text-decoration:none;color:var(--slate)}
+  .nav ul a:hover{color:var(--navy)}
+  .nav ul a.active{color:var(--blue);font-weight:600}
+  .menu-btn{display:none;background:none;border:0;font:600 15px var(--body);color:var(--navy);cursor:pointer}
+  .brand-logo{display:inline-block;background:url(/assets/brand-logo.png) center/contain no-repeat;flex:none}
+  /* Blog hero */
+  .blog-hero{background:linear-gradient(120deg,var(--navy),#123a6b);color:#fff;padding:72px 0 64px}
+  .crumbs{font-size:14px;color:#8FA3BC;margin-bottom:22px}
+  .crumbs a{text-decoration:none}
+  .crumbs a:hover{color:#fff}
+  .blog-hero h1{font-size:clamp(34px,4.6vw,52px);max-width:760px;margin:14px 0 14px}
+  .blog-hero p{color:#C9D6E6;font-size:18px;max-width:640px}
+  .blog-hero .eyebrow{color:var(--amber)}
+  /* Post cards */
+  .posts{padding:72px 0 88px;background:var(--mist)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+  .card .visual{position:relative;min-height:210px;padding:26px;display:flex;align-items:flex-end;color:#fff;text-decoration:none}
+  .card .visual b{font:600 clamp(21px,2.2vw,27px)/1.2 var(--display);letter-spacing:-.01em;max-width:520px}
+  .card .visual .vtag{position:absolute;top:18px;left:26px;font:700 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  .v-blue{background:linear-gradient(130deg,#004592,#0B1F3A)}
+  .v-teal{background:linear-gradient(130deg,#2A9D8F,#0e5a50)}
+  .v-amber{background:linear-gradient(130deg,#C97A10,#8a5205)}
+  .card .body{padding:26px 28px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:var(--slate)}
+  .chip{display:inline-block;background:var(--blue);color:#fff;border-radius:4px;padding:3px 9px;font:700 11px var(--body);letter-spacing:.09em;text-transform:uppercase}
+  .chip.teal{background:var(--teal)}
+  .card h2,.card h3{font-size:24px;line-height:1.2}
+  .card h2 a,.card h3 a{text-decoration:none}
+  .card h2 a:hover,.card h3 a:hover{color:var(--blue)}
+  .card .excerpt{color:var(--slate);font-size:15.5px}
+  .read-link{font:600 14px var(--body);color:var(--blue);text-decoration:none}
+  .read-link:hover{text-decoration:underline}
+  .share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+  .share span{font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+  .share a{font-size:12.5px;font-weight:600;color:var(--blue);text-decoration:none}
+  .share a:hover{text-decoration:underline}
+  .featured{display:grid;grid-template-columns:1.05fr 1fr;margin-bottom:26px}
+  .featured .visual{min-height:320px}
+  .featured .body{justify-content:center}
+  .featured h2{font-size:clamp(26px,3vw,34px)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  /* Article page */
+  .article-head{padding:64px 0 8px}
+  .article-wrap{max-width:780px;margin:0 auto;padding:0 24px}
+  .article-head h1{font-size:clamp(32px,4.4vw,48px);margin:16px 0}
+  .article-head .lede{font-size:19px;color:var(--slate)}
+  .article-hero{border-radius:var(--r);padding:44px 40px;color:#fff;margin:36px 0 8px}
+  .article-hero b{font:600 clamp(22px,3vw,32px)/1.25 var(--display)}
+  .prose{padding:28px 0 16px;font-size:17.5px;line-height:1.75;color:#22344d}
+  .prose p{margin:0 0 20px}
+  .prose h2{font-size:29px;color:var(--navy);margin:42px 0 16px}
+  .prose h3{font-size:22px;color:var(--navy);margin:32px 0 12px}
+  .prose ul,.prose ol{margin:0 0 22px;padding-left:26px}
+  .prose li{margin-bottom:8px}
+  .prose .note{background:#FFF4E3;border:1px solid #f3d9ae;border-radius:var(--r);padding:16px 20px;font-size:15px;color:#6b4d12;margin:0 0 22px}
+  .source-note{background:var(--mist);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;font-size:14.5px;color:var(--slate);margin:28px 0}
+  .source-note a{color:var(--blue);font-weight:600}
+  .more{padding:56px 0 88px;background:var(--mist)}
+  .more h2{font-size:28px;margin-bottom:24px}
+  /* CTA + footer (mirrors homepage) */
+  .cta-band{padding:0 0 88px;background:var(--mist)}
+  .cta{background:var(--navy);color:#fff;border-radius:24px;padding:56px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+  .cta h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+  .cta p{color:#C9D6E6}
+  footer{background:#071529;color:#8FA3BC;padding:64px 0 32px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .foot-grid h4{color:#fff;font:600 15px var(--display);margin-bottom:14px}
+  .foot-grid ul{list-style:none}
+  .foot-grid li{margin-bottom:8px}
+  .foot-grid a{text-decoration:none}
+  .foot-grid a:hover{color:#fff}
+  .foot-logo{display:inline-block}
+  .family{display:flex;flex-direction:column;gap:2px;margin-top:16px}
+  .legal{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .legal a{text-decoration:none}
+  @media (max-width:960px){
+    .featured{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .cta{grid-template-columns:1fr;padding:40px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav ul{display:none}
+    .menu-btn{display:block}
+  }
+
+  /* Admin-package additions: real header images (CMS uploads) */
+  .article-hero-img{width:100%;border-radius:var(--r);margin:36px 0 8px}
+  .card .visual.has-img{padding:0}
+  .card .visual.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* Topics row + search (blog index) */
+  .topics{padding:34px 0 6px}
+  .topics-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .topics-label{font:600 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:4px}
+  .topic-chip{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font:500 14px var(--body);color:var(--navy);text-decoration:none;background:#fff;transition:border-color .15s,background .15s}
+  .topic-chip:hover{border-color:var(--blue);background:var(--mist)}
+  .topic-chip.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  .blog-search{margin-left:auto}
+  .blog-search input{font:400 15px var(--body);color:var(--navy);padding:10px 16px;border:1px solid var(--line);border-radius:999px;min-width:230px;background:#fff}
+  .blog-search input:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .no-results{display:none;padding:26px 0 8px;color:var(--slate)}
+  @media (max-width:700px){.blog-search{margin-left:0;width:100%}.blog-search input{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="/" aria-label="TFA Performance home">
+      <span class="brand-logo" aria-hidden="true" style="width:84px;height:67px"></span>
+      <span class="logo-word">TFA <span>Performance</span></span>
+    </a>
+    <ul id="menu">
+      <li><a href="/#solutions">Solutions</a></li>
+      <li><a href="/#approach">Our Approach</a></li>
+      <li><a href="/#coaching">Tutor For Globe</a></li>
+      <li><a href="/#faq">About</a></li>
+      <li><a href="/blog/" class="active">Blog</a></li>
+    </ul>
+    <a class="btn btn-primary" href="/#contact">Free assessment</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" onclick="const m=document.getElementById('menu');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))">Menu</button>
+  </nav>
+</header>
+{{ content }}
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="foot-logo" href="/"><span class="brand-logo" role="img" aria-label="TFA Performance" style="width:120px;height:96px"></span></a>
+        <p style="margin-top:14px;max-width:300px">Learning, engineered for performance.</p>
+        <div class="family"><span>TFA Performance &middot; US &amp; Global</span><span>TFA Learning &middot; Africa</span></div>
+      </div>
+      <div><h4>Solutions</h4><ul><li><a href="/#solutions">Health Education</a></li><li><a href="/#solutions">Learning Platform</a></li><li><a href="/#solutions">Curriculum &amp; Content</a></li><li><a href="/#solutions">Workforce L&amp;D</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/#approach">Our Approach</a></li><li><a href="/#faq">About</a></li><li><a href="/blog/">Blog</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+      <div><h4>Coaching</h4><ul><li><a href="/#coaching">Tutor For Globe</a></li><li><a href="/#coaching">Coaching tracks</a></li><li><a href="/#contact">Book a session</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>&copy; {{ 'now' | date: '%Y' }} TFA Performance is a brand of TFA Solution Org LLC. Formerly Tutor For Globe.</span>
+      <span><a href="#">Privacy</a> &middot; <a href="#">Terms</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

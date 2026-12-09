@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{% assign post_url = site.url | append: '/blog/' | append: page.slug %}
+<main>
+<article>
+  <div class="article-head">
+    <div class="article-wrap">
+      <nav class="crumbs" aria-label="Breadcrumb" style="color:var(--slate)"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a> <span aria-hidden="true">/</span> {{ page.title }}</nav>
+      <span class="chip{% if page.topic == 'Teach' %} teal{% endif %}">{{ page.topic }}</span>
+      <h1>{{ page.title }}</h1>
+      <p class="lede">{{ page.description }}</p>
+      <div class="meta" style="margin-top:18px"><span>By TFA Performance</span><span>·</span><span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d %B %Y' }}</time></span><span>·</span><span>{{ content | number_of_words | divided_by: 200.0 | round }} min read</span></div>
+      {% include share.html title=page.title url=post_url %}
+    </div>
+  </div>
+  <div class="article-wrap">
+    {% if page.image %}
+    <img class="article-hero-img" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+    {% else %}
+    <div class="article-hero {{ page.hero | default: 'v-blue' }}"><b>{{ page.title }}</b></div>
+    {% endif %}
+    <div class="prose">
+      {{ content }}
+    </div>
+    {% if page.linkedin_url %}
+    <div class="source-note">First published on the TFA Performance LinkedIn page on {{ page.date | date: '%d %B %Y' }}: <a href="{{ page.linkedin_url }}" target="_blank" rel="noopener">read the original on LinkedIn</a>.</div>
+    {% endif %}
+    {% include share.html title=page.title url=post_url %}
+  </div>
+</article>
+<section class="more">
+  <div class="wrap">
+    <h2>More from the blog</h2>
+    <div class="grid">
+      {% assign others = site.posts | where_exp: 'post', 'post.slug != page.slug' %}
+      {% for post in others limit: 2 %}
+      {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+</main>
