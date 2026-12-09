@@ -1,0 +1,97 @@
+# ─────────────────────────────────────────────────────────────────────
+#  TFA Performance — Blog Admin settings (Sveltia CMS)
+#  This file tells the admin page at tfaperformance.com/admin how to
+#  edit the blog. Janefer never needs to touch this file.
+#
+#  ⚠️ ONE THING TO FINISH AT GO-LIVE (Silas — see SETUP-FOR-SILAS.md):
+#  the "base_url" line under backend: below must be replaced with the
+#  real sign-in helper address once it has been deployed.
+# ─────────────────────────────────────────────────────────────────────
+
+backend:
+  name: github
+  repo: swandera-tfa/tfa-performance   # the website's GitHub repository
+  branch: main                          # publish straight to the live site
+  base_url: https://sveltia-cms-auth.REPLACE-ME.workers.dev
+
+site_url: https://tfaperformance.com
+display_url: https://tfaperformance.com
+logo_url: https://tfaperformance.com/assets/brand-logo.png
+
+# Header images Janefer uploads are stored here in the repository.
+media_folder: assets/blog-images
+public_folder: /assets/blog-images
+
+collections:
+  - name: posts
+    label: "Blog posts"
+    label_singular: "Blog post"
+    folder: _posts
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{date | date('D MMM YYYY')}})"
+    fields:
+      - label: "Title"
+        name: title
+        widget: string
+        hint: "The headline of the post, exactly as it should appear on the site."
+
+      - label: "Publish date"
+        name: date
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "D MMMM YYYY"
+        time_format: false
+        hint: "The date shown on the post. Use today's date for a new post."
+
+      - label: "Summary"
+        name: description
+        widget: text
+        hint: "One or two sentences shown on the blog home page and under the title. Keep it inviting — this is what readers see first."
+
+      - label: "Topic"
+        name: topic
+        widget: select
+        options:
+          - "Plan"
+          - "Connect"
+          - "Teach"
+          - "Feedback"
+          - "AI in Education"
+          - "Health Education"
+          - "AI in Health Education"
+          - "Workforce Learning & Development"
+          - "Curriculum & Content"
+          - "Learning Platforms"
+          - "Cybersecurity"
+        default: "AI in Education"
+        hint: "Pick the ONE topic that fits the post best. It decides which topic page the post appears on (Plan, Connect, Teach and Feedback are our PCTF topics). If a post needs a brand-new topic, ask Silas — new topics are added in one central list."
+
+      - label: "Header image"
+        name: image
+        widget: image
+        required: false
+        hint: "Optional. Upload a wide image (about 1600 × 900 works well). If you leave this empty, the site shows a smart branded panel with the title instead — that is fine too."
+
+      - label: "Panel colour (used when there is no header image)"
+        name: hero
+        widget: select
+        options:
+          - { label: "Blue", value: "v-blue" }
+          - { label: "Teal", value: "v-teal" }
+          - { label: "Amber", value: "v-amber" }
+        default: "v-blue"
+        required: false
+        hint: "The colour of the title panel on the blog home page and at the top of the post."
+
+      - label: "LinkedIn original (optional)"
+        name: linkedin_url
+        widget: string
+        required: false
+        hint: "If this post was first published as a LinkedIn article, paste its link here. The site adds a small 'First published on LinkedIn' note automatically. Leave empty for brand-new posts."
+
+      - label: "Article text"
+        name: body
+        widget: markdown
+        hint: "Write or paste the full article here. Use the toolbar for headings (Heading 2 for main sections, Heading 3 for sub-sections), bullet lists and links."
