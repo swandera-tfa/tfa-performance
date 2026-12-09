@@ -1,0 +1,82 @@
+---
+layout: default
+title: Blog
+description: "Field notes on AI in education, AI literacy and responsible technology — first published on the TFA Performance LinkedIn page, collected here in full."
+permalink: /blog/
+---
+<main>
+<section class="blog-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> Blog</nav>
+    <span class="eyebrow">Insights</span>
+    <h1>Ideas for learning that performs.</h1>
+    <p>Field notes on AI in education, AI literacy and responsible technology — first published on the TFA Performance LinkedIn page, collected here in full.</p>
+  </div>
+</section>
+<section class="topics">
+  <div class="wrap">
+    <div class="topics-row">
+      <span class="topics-label">Topics</span>
+      {% for t in site.topics %}
+      <a class="topic-chip" href="/blog/category/{{ t.slug }}/">{{ t.name }}</a>
+      {% endfor %}
+      <span class="blog-search"><input type="search" id="blog-search" placeholder="Search posts…" aria-label="Search posts by title or summary"></span>
+    </div>
+    <p class="no-results" id="no-results">No posts match your search yet — try a different word, or browse by topic above.</p>
+  </div>
+</section>
+<section class="posts" id="posts">
+  <div class="wrap">
+    {% assign featured = site.posts.first %}
+    {% if featured %}
+    {% assign f_url = site.url | append: '/blog/' | append: featured.slug %}
+    <article class="card featured" data-title="{{ featured.title | downcase | escape }}" data-summary="{{ featured.description | downcase | escape }}" data-topic="{{ featured.topic | downcase | escape }}">
+      {% if featured.image %}
+      <a class="visual has-img" href="{{ featured.url | relative_url }}"><img src="{{ featured.image | relative_url }}" alt="{{ featured.title }}"></a>
+      {% else %}
+      <a class="visual {{ featured.hero | default: 'v-blue' }}" href="{{ featured.url | relative_url }}"><span class="vtag">TFA Performance · Blog</span><b>{{ featured.title }}</b></a>
+      {% endif %}
+      <div class="body">
+        <div class="meta"><span class="chip{% if featured.topic == 'Teach' %} teal{% endif %}">{{ featured.topic }}</span><span><time datetime="{{ featured.date | date: '%Y-%m-%d' }}">{{ featured.date | date: '%d %B %Y' }}</time> · {{ featured.content | number_of_words | divided_by: 200.0 | round }} min read</span></div>
+        <h2><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h2>
+        <p class="excerpt">{{ featured.description }}</p>
+        <p><a class="read-link" href="{{ featured.url | relative_url }}">Read the article →</a></p>
+        {% include share.html title=featured.title url=f_url %}
+      </div>
+    </article>
+    {% endif %}
+    <div class="grid">
+      {% for post in site.posts offset: 1 %}
+      {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta">
+      <div><h2>Want learning that performs?</h2><p>Start with a free assessment of your programme, platform or curriculum.</p></div>
+      <div><a class="btn btn-primary" href="/#contact">Book a free assessment</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+  (function () {
+    var input = document.getElementById('blog-search');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#posts .card'));
+    var none = document.getElementById('no-results');
+    if (!input) return;
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      var visible = 0;
+      cards.forEach(function (card) {
+        var hay = (card.getAttribute('data-title') || '') + ' ' + (card.getAttribute('data-summary') || '') + ' ' + (card.getAttribute('data-topic') || '');
+        var show = !q || hay.indexOf(q) !== -1;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      none.style.display = visible === 0 ? 'block' : 'none';
+    });
+  })();
+</script>
