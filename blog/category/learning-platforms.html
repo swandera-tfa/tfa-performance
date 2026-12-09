@@ -1,0 +1,41 @@
+---
+layout: default
+title: "Topic: Learning Platforms"
+description: "TFA Performance blog posts on Learning Platforms."
+permalink: /blog/category/learning-platforms/
+topic_name: "Learning Platforms"
+---
+<main>
+<section class="blog-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a> <span aria-hidden="true">/</span> {{ page.topic_name }}</nav>
+    <span class="eyebrow">Topic</span>
+    <h1>{{ page.topic_name }}</h1>
+    <p>Every TFA Performance blog post filed under {{ page.topic_name }}.</p>
+  </div>
+</section>
+<section class="topics">
+  <div class="wrap">
+    <div class="topics-row">
+      <span class="topics-label">Topics</span>
+      {% for t in site.topics %}
+      <a class="topic-chip{% if t.name == page.topic_name %} active{% endif %}" href="/blog/category/{{ t.slug }}/">{{ t.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="posts">
+  <div class="wrap">
+    {% assign matches = site.posts | where: 'topic', page.topic_name %}
+    {% if matches.size > 0 %}
+    <div class="grid">
+      {% for post in matches %}
+      {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--slate);padding:12px 0 30px">No posts under this topic yet — the first one is on its way. Meanwhile, <a href="/blog/" style="color:var(--blue);font-weight:600">browse all posts</a>.</p>
+    {% endif %}
+  </div>
+</section>
+</main>
